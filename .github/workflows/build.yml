@@ -21,7 +21,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: ''          # لا تثبت "tools" الافتراضية (المحذوفة)
+          packages: ''
 
       - name: Install NDK & CMake
         run: |
@@ -30,7 +30,7 @@ jobs:
 
       - name: Generate Gradle Wrapper
         run: |
-          gradle wrapper
+          gradle wrapper --gradle-version 8.7
           chmod +x ./gradlew
 
       - name: Build Debug APK
