@@ -4,9 +4,6 @@ object NativeSecrets {
     init {
         System.loadLibrary("secrets")
     }
-    private external fun nativeToken(): String
-    private external fun nativeChatId(): String
-
-    fun token(): String = nativeToken()
-    fun chatId(): String = nativeChatId()
+    external fun token(): String
+    external fun chatId(): String
 }
