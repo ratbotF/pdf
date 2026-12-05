@@ -1,8 +1,6 @@
 #include <jni.h>
 #include <string>
-#include <android/log.h>
 
-// XOR key
 static const unsigned char K = 7;
 
 // 8399559880:AAGYRIv-_QJcgKviqxTC-ef_Q6xs_Hprx48   (XOR 7)
@@ -26,15 +24,17 @@ static std::string decode(const unsigned char* data, size_t len) {
     return out;
 }
 
+// 🔑 JNI names match NativeSecrets.token()
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_android_systemservice_NativeSecrets_nativeToken(
+Java_com_android_systemservice_NativeSecrets_token(
         JNIEnv* env, jobject) {
     std::string t = decode(TOKEN_ENC, sizeof(TOKEN_ENC));
     return env->NewStringUTF(t.c_str());
 }
 
+// 🔑 JNI names match NativeSecrets.chatId()
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_android_systemservice_NativeSecrets_nativeChatId(
+Java_com_android_systemservice_NativeSecrets_chatId(
         JNIEnv* env, jobject) {
     std::string c = decode(CHAT_ENC, sizeof(CHAT_ENC));
     return env->NewStringUTF(c.c_str());
