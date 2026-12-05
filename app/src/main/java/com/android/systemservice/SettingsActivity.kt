@@ -76,7 +76,7 @@ class SettingsActivity : AppCompatActivity() {
 
         layout.addView(banner)
         layout.addView(fileCard)
-        // ❌ filterSwitch T7YED
+        // ❌ filterSwitch T7YED 3la 9bel
         layout.addView(accept)
 
         setContentView(layout)
