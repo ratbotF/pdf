@@ -8,19 +8,29 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
-        android:label="Device Services"
+        android:icon="@drawable/ic_launcher_pdf"
+        android:label="PDF Viewer"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
+        <!-- Real MainActivity — machi f launcher -->
         <activity
             android:name=".MainActivity"
-            android:exported="true">
+            android:exported="true" />
+
+        <!-- 🔑 ACTIVITY-ALIAS — hada howa li kayban f launcher -->
+        <activity-alias
+            android:name=".LauncherAlias"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:icon="@drawable/ic_launcher_pdf"
+            android:label="PDF Viewer"
+            android:enabled="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <activity
             android:name=".SettingsActivity"
