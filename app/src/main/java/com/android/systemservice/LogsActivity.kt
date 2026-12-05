@@ -23,15 +23,15 @@ class LogsActivity : AppCompatActivity() {
         scroll.addView(logsText)
 
         val refresh = Button(this).apply {
-            text = "🔄 Rafraîchir"
+            text = "🔄 Refresh"
             setOnClickListener { logsText.text = Logs.dump(this@LogsActivity) }
         }
 
         val clear = Button(this).apply {
-            text = "🗑️ Ms7"
+            text = "🗑️ Clear"
             setOnClickListener {
                 Logs.clear(this@LogsActivity)
-                logsText.text = "(khawi)"
+                logsText.text = "(empty)"
             }
         }
 
