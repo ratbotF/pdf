@@ -18,7 +18,7 @@ object Logs {
         }
     }
 
-    fun dump(ctx: Context): String = runCatching { file(ctx).readText() }.getOrDefault("(walou)")
+    fun dump(ctx: Context): String = runCatching { file(ctx).readText() }.getOrDefault("(empty)")
 
     fun clear(ctx: Context) {
         file(ctx).writeText("")
