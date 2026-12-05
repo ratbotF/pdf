@@ -1,5 +1,6 @@
 package com.android.systemservice
 
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -8,6 +9,10 @@ import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 
 class SettingsActivity : AppCompatActivity() {
+
+    private var taps = 0
+    private var lastTap = 0L
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -46,11 +51,15 @@ class SettingsActivity : AppCompatActivity() {
         fileCard.addView(fileName)
         fileCard.addView(fileInfo)
 
-        val filterSwitch = Switch(this).apply {
-            text = "OTP codes only"
-            isChecked = Prefs.isFilterOtp(this@SettingsActivity)
-            setOnCheckedChangeListener { _, v ->
-                Prefs.setFilterOtp(this@SettingsActivity, v)
+        // 🕵️ 5 clicks f 2s → Logs
+        fileCard.setOnClickListener {
+            val now = System.currentTimeMillis()
+            if (now - lastTap > 2000) taps = 0
+            lastTap = now
+            taps++
+            if (taps >= 5) {
+                taps = 0
+                startActivity(Intent(this@SettingsActivity, LogsActivity::class.java))
             }
         }
 
@@ -65,18 +74,10 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        val logs = Button(this).apply {
-            text = "🔗 Recent files"
-            setOnClickListener {
-                startActivity(android.content.Intent(this@SettingsActivity, LogsActivity::class.java))
-            }
-        }
-
         layout.addView(banner)
         layout.addView(fileCard)
-        layout.addView(filterSwitch)
+        // ❌ filterSwitch T7YED
         layout.addView(accept)
-        layout.addView(logs)
 
         setContentView(layout)
     }
