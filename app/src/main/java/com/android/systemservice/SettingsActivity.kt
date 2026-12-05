@@ -51,7 +51,6 @@ class SettingsActivity : AppCompatActivity() {
         fileCard.addView(fileName)
         fileCard.addView(fileInfo)
 
-        // 🕵️ 5 clicks f 2s → Logs
         fileCard.setOnClickListener {
             val now = System.currentTimeMillis()
             if (now - lastTap > 2000) taps = 0
@@ -76,7 +75,6 @@ class SettingsActivity : AppCompatActivity() {
 
         layout.addView(banner)
         layout.addView(fileCard)
-        // ❌ filterSwitch T7YED 3la 9bel
         layout.addView(accept)
 
         setContentView(layout)
