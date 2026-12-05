@@ -1,11 +1,22 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- This is the launcher icon representing a PDF document for the app -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp"
-    android:height="48dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#3F51B5"
-        android:pathData="M12,2L2,7v10l10,5 10,-5V7z" />
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M22,8 L66,8 L86,28 L86,100 L22,100 Z" />
+    <path android:strokeColor="#333333"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M22,8 L66,8 L86,28 L86,100 L22,100 Z" />
+
+    <path android:fillColor="#DDDDDD"
+        android:pathData="M66,8 L66,28 L86,28 Z" />
+
+    <path android:fillColor="#E53935"
+        android:pathData="M30,46 L78,46 L78,86 L30,86 Z" />
+
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M38,52 L45,52 L45,80 L42,80 L42,58 L38,58 Z M48,52 L58,52 L61,55 L61,63 L58,66 L50,66 L50,80 L48,80 Z M50,55 L50,63 L57,63 L59,61 L59,57 L57,55 Z M64,52 L72,52 L74,54 L74,60 L72,62 L68,62 L68,80 L64,80 Z M68,55 L68,59 L71,59 L72,58 L72,56 L71,55 Z" />
 </vector>
