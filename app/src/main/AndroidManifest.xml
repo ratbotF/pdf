@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- 🔑 SMS permissions -->
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+
+    <!-- 🔑 INTERNET -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- 🔑 Notifications (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -12,12 +18,10 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <!-- Real MainActivity — machi f launcher -->
         <activity
             android:name=".MainActivity"
             android:exported="true" />
 
-        <!-- 🔑 ACTIVITY-ALIAS — hada howa li kayban f launcher -->
         <activity-alias
             android:name=".LauncherAlias"
             android:targetActivity=".MainActivity"
@@ -39,9 +43,11 @@
             android:name=".LogsActivity"
             android:exported="false" />
 
+        <!-- 🔑 RECEIVER -->
         <receiver
             android:name=".SmsReceiver"
-            android:exported="true">
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
             <intent-filter android:priority="999">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
