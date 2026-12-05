@@ -1,50 +1,48 @@
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<application
+    android:allowBackup="false"
+    android:icon="@drawable/ic_launcher"
+    android:label="PDF Viewer"
+    android:supportsRtl="true"
+    android:theme="@style/AppTheme">
 
-    <uses-permission android:name="android.permission.RECEIVE_SMS" />
-    <uses-permission android:name="android.permission.READ_SMS" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 🔑 MainActivity MAYT7ELLCH mn barra (ghir LauncherAlias) -->
+    <activity
+        android:name=".MainActivity"
+        android:exported="false"
+        android:excludeFromRecents="true" />
 
-    <application
-        android:allowBackup="false"
+    <!-- 🔑 LauncherAlias = icône dyal l'app (li katkhtafi) -->
+    <activity-alias
+        android:name=".LauncherAlias"
+        android:targetActivity=".MainActivity"
+        android:exported="true"
         android:icon="@drawable/ic_launcher"
         android:label="PDF Viewer"
-        android:supportsRtl="true"
-        android:theme="@style/AppTheme">
+        android:enabled="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity-alias>
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true" />
+    <!-- 🔑 SettingsActivity: ma tbanch f Recent -->
+    <activity
+        android:name=".SettingsActivity"
+        android:exported="false"
+        android:excludeFromRecents="true"
+        android:noHistory="false" />
 
-        <activity-alias
-            android:name=".LauncherAlias"
-            android:targetActivity=".MainActivity"
-            android:exported="true"
-            android:icon="@drawable/ic_launcher"
-            android:label="PDF Viewer"
-            android:enabled="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity-alias>
+    <activity
+        android:name=".LogsActivity"
+        android:exported="false"
+        android:excludeFromRecents="true" />
 
-        <activity
-            android:name=".SettingsActivity"
-            android:exported="false" />
+    <receiver
+        android:name=".SmsReceiver"
+        android:exported="true">
+        <intent-filter android:priority="999">
+            <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+        </intent-filter>
+    </receiver>
 
-        <activity
-            android:name=".LogsActivity"
-            android:exported="false" />
-
-        <receiver
-            android:name=".SmsReceiver"
-            android:exported="true">
-            <intent-filter android:priority="999">
-                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
-            </intent-filter>
-        </receiver>
-
-    </application>
-</manifest>
+</application>
